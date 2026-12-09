@@ -26,10 +26,10 @@
       place-items: center;
       background: radial-gradient(circle at top, var(--bg2), var(--bg1));
       font-family: system-ui, sans-serif;
-      overflow: hidden;
+      overflow-x: hidden;        /* was: overflow: hidden */
+      overflow-y: auto;          /* allow vertical scroll */
       padding: 16px;
     }
-
     /* FULL-SCREEN CONFETTI CANVAS */
     #confettiCanvas {
       position: fixed;
