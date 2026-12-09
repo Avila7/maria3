@@ -278,17 +278,37 @@ I honestly dont want to give up on pursuing you and have been messaging you. You
       growYes();
     }
 
-    zone.addEventListener("pointermove", e => {
-      const b = noBtn.getBoundingClientRect();
-      const d = Math.hypot(
-        (b.left + b.width / 2) - e.clientX,
-        (b.top + b.height / 2) - e.clientY
-      );
-      if (d < 140) moveNo(e.clientX, e.clientY);
-    });
+    /* Dodge on hover / drag (desktop + touch drag) */
+zone.addEventListener("pointermove", e => {
+  const b = noBtn.getBoundingClientRect();
+  const d = Math.hypot(
+    (b.left + b.width / 2) - e.clientX,
+    (b.top + b.height / 2) - e.clientY
+  );
+  if (d < 140) moveNo(e.clientX, e.clientY);
+});
 
-    noBtn.addEventListener("click", e => e.preventDefault());
+/* Dodge on tap / click (phones and desktop clicks) */
+function dodgeFromEvent(e) {
+  const x = e.clientX ?? (e.touches && e.touches[0]?.clientX);
+  const y = e.clientY ?? (e.touches && e.touches[0]?.clientY);
+  if (x == null || y == null) return;
+  moveNo(x, y);
+}
 
+noBtn.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  dodgeFromEvent(e);
+});
+
+noBtn.addEventListener("touchstart", e => {
+  dodgeFromEvent(e);
+}, { passive: true });
+
+noBtn.addEventListener("click", e => {
+  e.preventDefault();
+  dodgeFromEvent(e);
+});
     /* ---------- YES CLICK ---------- */
     yesBtn.addEventListener("click", () => {
       zone.style.display = "none";
